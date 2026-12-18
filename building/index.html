@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -669,13 +669,13 @@
 <tbody>
 <tr>
 <td>Go</td>
-<td>1.21+</td>
-<td>Backend compilation</td>
+<td>1.24+</td>
+<td><code>go.mod</code> recommends toolchain 1.24.7</td>
 </tr>
 <tr>
 <td>Node.js</td>
-<td>18+</td>
-<td>Frontend build toolchain</td>
+<td>20.19+ or 22.12+</td>
+<td>Required by Vite 7; use a supported Node release</td>
 </tr>
 <tr>
 <td>npm</td>
@@ -684,8 +684,8 @@
 </tr>
 <tr>
 <td>Wails CLI</td>
-<td>v2</td>
-<td>Desktop shell + bindings</td>
+<td>v2.10.2</td>
+<td>Match the version in <code>go.mod</code></td>
 </tr>
 <tr>
 <td>UPX</td>
@@ -702,26 +702,36 @@
 <h2 id="getting-started">Getting started<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h2>
 <ol>
 <li>
-<p>Install Go 1.21+, Node 18+, and the Wails CLI.</p>
+<p>Install Go and Node matching the requirements above. On macOS, install
+   Xcode command line tools as well. Install the matching Wails CLI and check
+   native dependencies:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>go<span class="w"> </span>install<span class="w"> </span>github.com/wailsapp/wails/v2/cmd/wails@v2.10.2
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>wails<span class="w"> </span>doctor
+</code></pre></div>
 </li>
 <li>
-<p>Install and build the frontend bundle:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>frontend
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>npm<span class="w"> </span>ci
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>npm<span class="w"> </span>run<span class="w"> </span>build
+<p>From the repository root, bootstrap embedded assets on a fresh clone, then
+   build the application:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>frontend/dist
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>touch<span class="w"> </span>frontend/dist/.gitkeep
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>wails<span class="w"> </span>build
 </code></pre></div>
+<p>PowerShell equivalents are <code>New-Item -ItemType Directory -Force frontend/dist</code>
+and <code>New-Item -ItemType File -Force frontend/dist/.gitkeep</code>. Wails generates
+the runtime/bindings before Vite builds the frontend; <code>npm run build</code> alone
+requires those generated files to exist already.</p>
 </li>
 <li>
 <p>From the project root, start the app in development mode:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS / Linux</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">pwsh</span> <span class="n">scripts</span><span class="p">/</span><span class="n">wails-dev</span><span class="p">.</span><span class="n">ps1</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">pwsh</span> <span class="n">scripts</span><span class="p">/</span><span class="n">wails-dev</span><span class="p">.</span><span class="n">ps1</span>
 </code></pre></div>
 <p>Handles npm install, Go toolchain normalisation, and stale binding cleanup.</p>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>wails<span class="w"> </span>dev
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>wails<span class="w"> </span>dev
 </code></pre></div>
 </div>
 </div>
@@ -729,7 +739,7 @@
 </li>
 <li>
 <p>To produce a release build on Windows:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">pwsh</span> <span class="n">scripts</span><span class="p">/</span><span class="n">wails-build</span><span class="p">.</span><span class="n">ps1</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">pwsh</span> <span class="n">scripts</span><span class="p">/</span><span class="n">wails-build</span><span class="p">.</span><span class="n">ps1</span>
 </code></pre></div>
 </li>
 </ol>
@@ -764,17 +774,17 @@ interactive flag selection, website localhost, packaging, version bump).</p>
 <p>Any other flags are forwarded straight to <code>wails build</code> (e.g. <code>-nsis</code>,
 <code>-clean</code>, <code>-trimpath</code>, <code>-webview2 embed</code>, <code>-debug</code>).</p>
 <h3 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c"># Standard build</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">pwsh</span> <span class="n">scripts</span><span class="p">/</span><span class="n">wails-build</span><span class="p">.</span><span class="n">ps1</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c"># UPX + obfuscation</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">pwsh</span> <span class="n">scripts</span><span class="p">/</span><span class="n">wails-build</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-UPX</span> <span class="n">-Obfuscated</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c"># NSIS installer output</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">pwsh</span> <span class="n">scripts</span><span class="p">/</span><span class="n">wails-build</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-nsis</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c"># Skip the frontend rebuild (e.g. CI built it in a prior step)</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">pwsh</span> <span class="n">scripts</span><span class="p">/</span><span class="n">wails-build</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-SkipFrontend</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c"># Standard build</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">pwsh</span> <span class="n">scripts</span><span class="p">/</span><span class="n">wails-build</span><span class="p">.</span><span class="n">ps1</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c"># UPX + obfuscation</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">pwsh</span> <span class="n">scripts</span><span class="p">/</span><span class="n">wails-build</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-UPX</span> <span class="n">-Obfuscated</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c"># NSIS installer output</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">pwsh</span> <span class="n">scripts</span><span class="p">/</span><span class="n">wails-build</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-nsis</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c"># Skip the frontend rebuild (e.g. CI built it in a prior step)</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="n">pwsh</span> <span class="n">scripts</span><span class="p">/</span><span class="n">wails-build</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-SkipFrontend</span>
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Windows PowerShell 5.1</p>
@@ -787,8 +797,8 @@ through the dev menu without <code>pwsh</code> installed, they fall back to 5.1.
 <p>The Go compiler needs the frontend bundle to exist at <code>frontend/dist/</code> before
 building. The build scripts do this automatically. If building manually or in
 CI, run the frontend build first:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">cd</span><span class="w"> </span>frontend<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>ci<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>go<span class="w"> </span>build<span class="w"> </span>-v<span class="w"> </span>./...
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cd</span><span class="w"> </span>frontend<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>ci<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>go<span class="w"> </span>build<span class="w"> </span>-v<span class="w"> </span>./...
 </code></pre></div>
 <h3 id="windows-binding-errors">Windows binding errors<a class="headerlink" href="#windows-binding-errors" title="Permanent link">&para;</a></h3>
 <p>If Wails reports <em>"This version of %1 is not compatible with the version of
@@ -914,10 +924,10 @@ be verified.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "toc.follow", "content.code.copy", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "toc.follow", "content.code.copy", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
